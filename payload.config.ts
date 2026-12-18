@@ -225,101 +225,82 @@ export default buildConfig({
                 {
                   name: 'colorPrimary',
                   type: 'text',
-                  label: 'Color Principal (sage)',
+                  label: '🎨 Color Principal (sage)',
                   defaultValue: '#7a8f6e',
                   admin: {
-                    description: 'Color principal usado en botones, acentos y elementos interactivos',
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #7a8f6e (actual) | #6b7f5f (oscuro) | #9aab8f (claro) | #5e7252 (muy oscuro) - Puedes usar cualquier código hex o buscar en: https://htmlcolorcodes.com/es/',
                   },
                 },
                 {
                   name: 'colorPrimaryLight',
                   type: 'text',
-                  label: 'Color Principal Claro',
+                  label: '🌿 Color Principal Claro',
                   defaultValue: '#9aab8f',
                   admin: {
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #9aab8f (actual) | #a8b89d (más claro) | #8fa07d (medio)',
                   },
                 },
                 {
                   name: 'colorPrimaryDark',
                   type: 'text',
-                  label: 'Color Principal Oscuro',
+                  label: '🌲 Color Principal Oscuro',
                   defaultValue: '#5e7252',
                   admin: {
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #5e7252 (actual) | #4e6242 (más oscuro) | #6b7f5f (medio)',
                   },
                 },
                 {
                   name: 'colorBackground',
                   type: 'text',
-                  label: 'Color de Fondo Principal',
+                  label: '⬜ Color de Fondo Principal',
                   defaultValue: '#faf8f5',
                   admin: {
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #faf8f5 (actual) | #ffffff (blanco puro) | #f5f1eb (crema) | #ede8e0 (beige)',
                   },
                 },
                 {
                   name: 'colorForeground',
                   type: 'text',
-                  label: 'Color de Texto Principal',
+                  label: '⬛ Color de Texto Principal',
                   defaultValue: '#2d2d2d',
                   admin: {
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #2d2d2d (actual) | #000000 (negro) | #3a3a3a (gris oscuro) | #1a1a1a (casi negro)',
                   },
                 },
                 {
                   name: 'colorSecondary',
                   type: 'text',
-                  label: 'Color Secundario (cream)',
+                  label: '🤎 Color Secundario (cream)',
                   defaultValue: '#f5f1eb',
                   admin: {
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #f5f1eb (actual) | #ede8e0 (beige) | #e5e1d8 (arena) | #faf8f5 (marfil)',
                   },
                 },
                 {
                   name: 'colorSecondaryDark',
                   type: 'text',
-                  label: 'Color Secundario Oscuro',
+                  label: '🟤 Color Secundario Oscuro',
                   defaultValue: '#ede8e0',
                   admin: {
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #ede8e0 (actual) | #e5e1d8 (arena) | #d4cfc5 (taupe claro)',
                   },
                 },
                 {
                   name: 'colorAccent',
                   type: 'text',
-                  label: 'Color de Acento (warm-gray)',
+                  label: '🔸 Color de Acento (warm-gray)',
                   defaultValue: '#6b635b',
                   admin: {
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #6b635b (actual) | #7d7569 (gris cálido) | #9e958c (gris claro) | #5a524a (café oscuro)',
                   },
                 },
                 {
                   name: 'colorAccentLight',
                   type: 'text',
-                  label: 'Color de Acento Claro',
+                  label: '🔹 Color de Acento Claro',
                   defaultValue: '#9e958c',
                   admin: {
-                    components: {
-                      Field: '/components/admin/ColorPickerField#ColorPickerField',
-                    },
+                    description: '💡 Sugeridos: #9e958c (actual) | #b5aca0 (beige gris) | #ccc3b7 (arena claro)',
                   },
                 },
               ],
