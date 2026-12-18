@@ -36,7 +36,7 @@ export default async function SobreNosotros() {
             {data.aboutText && (
               <div className="mb-12">
                 {data.aboutText.split('\n\n').map((paragraph: string, i: number) => (
-                  <p key={i} className="text-warm-gray leading-relaxed mb-4 text-lg">
+                  <p key={i} className="text-warm-gray leading-relaxed mb-4 text-lg text-justify">
                     {paragraph}
                   </p>
                 ))}
@@ -47,7 +47,7 @@ export default async function SobreNosotros() {
             {data.approachText && (
               <div className="mb-12">
                 <h2 className="text-2xl font-bold mb-4">{data.approachTitle || 'Áreas de acompañamiento'}</h2>
-                <p className="text-warm-gray leading-relaxed mb-6">{data.approachText}</p>
+                <p className="text-warm-gray leading-relaxed mb-6 text-justify">{data.approachText}</p>
                 {data.audiences && data.audiences.length > 0 && (
                   <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
                     {data.audiences.map((item: any, i: number) => (
@@ -91,9 +91,9 @@ export default async function SobreNosotros() {
                   {data.credentials && data.credentials.length > 0 && (
                     <ul className="space-y-3 text-warm-gray">
                       {data.credentials.map((cred: any, i: number) => (
-                        <li key={i} className="flex items-start gap-2">
+                        <li key={i} className="flex items-start gap-2 text-justify">
                           <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage flex-shrink-0"></span>
-                          {cred.text}
+                          <span>{cred.text}</span>
                         </li>
                       ))}
                     </ul>
