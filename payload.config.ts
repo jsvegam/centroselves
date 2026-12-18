@@ -229,6 +229,9 @@ export default buildConfig({
                   defaultValue: '#7a8f6e',
                   admin: {
                     description: 'Color principal usado en botones, acentos y elementos interactivos',
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
                   },
                 },
                 {
@@ -236,48 +239,88 @@ export default buildConfig({
                   type: 'text',
                   label: 'Color Principal Claro',
                   defaultValue: '#9aab8f',
+                  admin: {
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
+                  },
                 },
                 {
                   name: 'colorPrimaryDark',
                   type: 'text',
                   label: 'Color Principal Oscuro',
                   defaultValue: '#5e7252',
+                  admin: {
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
+                  },
                 },
                 {
                   name: 'colorBackground',
                   type: 'text',
                   label: 'Color de Fondo Principal',
                   defaultValue: '#faf8f5',
+                  admin: {
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
+                  },
                 },
                 {
                   name: 'colorForeground',
                   type: 'text',
                   label: 'Color de Texto Principal',
                   defaultValue: '#2d2d2d',
+                  admin: {
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
+                  },
                 },
                 {
                   name: 'colorSecondary',
                   type: 'text',
                   label: 'Color Secundario (cream)',
                   defaultValue: '#f5f1eb',
+                  admin: {
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
+                  },
                 },
                 {
                   name: 'colorSecondaryDark',
                   type: 'text',
                   label: 'Color Secundario Oscuro',
                   defaultValue: '#ede8e0',
+                  admin: {
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
+                  },
                 },
                 {
                   name: 'colorAccent',
                   type: 'text',
                   label: 'Color de Acento (warm-gray)',
                   defaultValue: '#6b635b',
+                  admin: {
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
+                  },
                 },
                 {
                   name: 'colorAccentLight',
                   type: 'text',
                   label: 'Color de Acento Claro',
                   defaultValue: '#9e958c',
+                  admin: {
+                    components: {
+                      Field: '/components/admin/ColorPickerField#ColorPickerField',
+                    },
+                  },
                 },
               ],
             },
