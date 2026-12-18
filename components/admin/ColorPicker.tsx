@@ -306,3 +306,5 @@ export const ColorPicker: React.FC<any> = (props) => {
     </>
   )
 }
+
+export default ColorPicker
