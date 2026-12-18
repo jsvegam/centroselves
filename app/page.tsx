@@ -21,7 +21,7 @@ export default async function Home() {
       <Navigation items={navItems} />
       <main className="flex-1">
         {/* Hero Section with office background */}
-        <section className="relative min-h-[70vh] flex items-center">
+        <section className="relative min-h-[70vh] flex items-center justify-center">
           <Image
             src="/images/consulta.png"
             alt="Espacio de atención Centro Selves"
@@ -30,28 +30,38 @@ export default async function Home() {
             priority
           />
           <div className="absolute inset-0 bg-black/40" />
-          <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
-                {hero.heroTitle || 'Centro Selves'}
+          <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="flex flex-col items-center">
+              <div className="mb-8 relative w-48 h-48 md:w-56 md:h-56">
+                <div className="absolute inset-0 bg-white rounded-full" />
+                <Image
+                  src="/images/logo.png"
+                  alt="Centro Selves Logo"
+                  fill
+                  className="object-contain p-6 rounded-full"
+                  priority
+                />
+              </div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 tracking-wider">
+                CENTRO SELVES
               </h1>
-              <p className="text-xl md:text-2xl text-white/90 mb-4">
-                {hero.heroSubtitle || 'Psicoterapia Sistémica Relacional'}
+              <p className="text-xl md:text-2xl text-white/90 mb-8">
+                Centro de psicoterapia
               </p>
-              <p className="text-lg text-white/80 mb-8 leading-relaxed">
-                {hero.heroDescription || 'Atención psicológica a adultos, parejas y familias desde una perspectiva sistémico-relacional.'}
+            </div>
+          </div>
+        </section>
+
+        {/* Description Section */}
+        <section className="bg-white py-16">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+            <div className="text-center space-y-6">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+                Centro de psicoterapia para adultos, parejas y familias
+              </h2>
+              <p className="text-lg text-warm-gray leading-relaxed">
+                Atención psicológica a adultos, parejas y familias desde una perspectiva sistémico-relacional.
               </p>
-              <a
-                href={`https://wa.me/${settings.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-sage text-white px-8 py-3 rounded-md hover:bg-sage-dark transition-colors text-lg"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z" />
-                </svg>
-                {hero.ctaText || 'Agendar una hora'}
-              </a>
             </div>
           </div>
         </section>
