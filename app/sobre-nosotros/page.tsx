@@ -110,7 +110,7 @@ export default async function SobreNosotros() {
                   {data.principles.map((p: any, i: number) => (
                     <div key={i} className="p-5 bg-cream rounded-lg">
                       <h3 className="font-semibold mb-1 text-foreground">{p.title}</h3>
-                      <p className="text-sm text-warm-gray">{p.description}</p>
+                      <p className="text-sm text-warm-gray text-justify">{p.description}</p>
                     </div>
                   ))}
                 </div>
