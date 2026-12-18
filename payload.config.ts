@@ -200,12 +200,399 @@ export default buildConfig({
           label: 'URL embed de Google Maps',
           admin: { description: 'Pegar la URL del iframe de Google Maps' },
         },
+        {
+          name: 'whatsappMessage',
+          type: 'text',
+          label: 'Mensaje predeterminado de WhatsApp',
+          defaultValue: 'Hola, me gustaría agendar una sesión',
+          admin: { description: 'Mensaje que se enviará al hacer clic en el botón de WhatsApp' },
+        },
+      ],
+    },
+    {
+      slug: 'theme-settings',
+      label: 'Configuración Visual del Sitio',
+      admin: {
+        description: 'Controls centralized visual theme including colors, typography, spacing, and global styles',
+      },
+      fields: [
+        {
+          type: 'tabs',
+          tabs: [
+            {
+              label: 'Colores',
+              fields: [
+                {
+                  name: 'colorPrimary',
+                  type: 'text',
+                  label: 'Color Principal (sage)',
+                  defaultValue: '#7a8f6e',
+                  admin: {
+                    description: 'Color principal usado en botones, acentos y elementos interactivos',
+                  },
+                },
+                {
+                  name: 'colorPrimaryLight',
+                  type: 'text',
+                  label: 'Color Principal Claro',
+                  defaultValue: '#9aab8f',
+                },
+                {
+                  name: 'colorPrimaryDark',
+                  type: 'text',
+                  label: 'Color Principal Oscuro',
+                  defaultValue: '#5e7252',
+                },
+                {
+                  name: 'colorBackground',
+                  type: 'text',
+                  label: 'Color de Fondo Principal',
+                  defaultValue: '#faf8f5',
+                },
+                {
+                  name: 'colorForeground',
+                  type: 'text',
+                  label: 'Color de Texto Principal',
+                  defaultValue: '#2d2d2d',
+                },
+                {
+                  name: 'colorSecondary',
+                  type: 'text',
+                  label: 'Color Secundario (cream)',
+                  defaultValue: '#f5f1eb',
+                },
+                {
+                  name: 'colorSecondaryDark',
+                  type: 'text',
+                  label: 'Color Secundario Oscuro',
+                  defaultValue: '#ede8e0',
+                },
+                {
+                  name: 'colorAccent',
+                  type: 'text',
+                  label: 'Color de Acento (warm-gray)',
+                  defaultValue: '#6b635b',
+                },
+                {
+                  name: 'colorAccentLight',
+                  type: 'text',
+                  label: 'Color de Acento Claro',
+                  defaultValue: '#9e958c',
+                },
+              ],
+            },
+            {
+              label: 'Tipografía',
+              fields: [
+                {
+                  name: 'fontBody',
+                  type: 'text',
+                  label: 'Fuente del Cuerpo',
+                  defaultValue: 'Inter',
+                  admin: {
+                    description: 'Nombre de Google Font o stack de fuentes. Ej: Inter, Roboto, system-ui',
+                  },
+                },
+                {
+                  name: 'fontBodyWeight',
+                  type: 'select',
+                  label: 'Peso Fuente Cuerpo',
+                  defaultValue: '400',
+                  options: [
+                    { label: '300 - Light', value: '300' },
+                    { label: '400 - Regular', value: '400' },
+                    { label: '500 - Medium', value: '500' },
+                    { label: '600 - Semibold', value: '600' },
+                  ],
+                },
+                {
+                  name: 'fontHeading',
+                  type: 'text',
+                  label: 'Fuente de Títulos',
+                  defaultValue: 'Libre Baskerville',
+                  admin: {
+                    description: 'Nombre de Google Font o stack de fuentes',
+                  },
+                },
+                {
+                  name: 'fontHeadingWeight',
+                  type: 'select',
+                  label: 'Peso Fuente Títulos',
+                  defaultValue: '700',
+                  options: [
+                    { label: '400 - Regular', value: '400' },
+                    { label: '500 - Medium', value: '500' },
+                    { label: '600 - Semibold', value: '600' },
+                    { label: '700 - Bold', value: '700' },
+                  ],
+                },
+                {
+                  name: 'fontSizeBase',
+                  type: 'select',
+                  label: 'Tamaño Base del Texto',
+                  defaultValue: '16px',
+                  options: [
+                    { label: '14px - Pequeño', value: '14px' },
+                    { label: '16px - Normal', value: '16px' },
+                    { label: '18px - Grande', value: '18px' },
+                  ],
+                },
+                {
+                  name: 'lineHeight',
+                  type: 'select',
+                  label: 'Altura de Línea',
+                  defaultValue: '1.6',
+                  options: [
+                    { label: '1.4 - Compacto', value: '1.4' },
+                    { label: '1.6 - Normal', value: '1.6' },
+                    { label: '1.8 - Espacioso', value: '1.8' },
+                  ],
+                },
+              ],
+            },
+            {
+              label: 'Espaciado',
+              fields: [
+                {
+                  name: 'spacingUnit',
+                  type: 'select',
+                  label: 'Unidad Base de Espaciado',
+                  defaultValue: '16px',
+                  options: [
+                    { label: '8px', value: '8px' },
+                    { label: '16px', value: '16px' },
+                    { label: '20px', value: '20px' },
+                  ],
+                  admin: {
+                    description: 'Define la escala base para márgenes y padding',
+                  },
+                },
+                {
+                  name: 'sectionPaddingY',
+                  type: 'select',
+                  label: 'Padding Vertical de Secciones',
+                  defaultValue: 'py-16',
+                  options: [
+                    { label: 'Pequeño (py-8)', value: 'py-8' },
+                    { label: 'Medio (py-12)', value: 'py-12' },
+                    { label: 'Normal (py-16)', value: 'py-16' },
+                    { label: 'Grande (py-20)', value: 'py-20' },
+                    { label: 'Extra Grande (py-24)', value: 'py-24' },
+                  ],
+                },
+                {
+                  name: 'containerMaxWidth',
+                  type: 'select',
+                  label: 'Ancho Máximo del Contenedor',
+                  defaultValue: 'max-w-7xl',
+                  options: [
+                    { label: 'Pequeño (max-w-4xl)', value: 'max-w-4xl' },
+                    { label: 'Medio (max-w-5xl)', value: 'max-w-5xl' },
+                    { label: 'Normal (max-w-6xl)', value: 'max-w-6xl' },
+                    { label: 'Grande (max-w-7xl)', value: 'max-w-7xl' },
+                    { label: 'Completo (max-w-full)', value: 'max-w-full' },
+                  ],
+                },
+                {
+                  name: 'borderRadius',
+                  type: 'select',
+                  label: 'Radio de Bordes',
+                  defaultValue: '8px',
+                  options: [
+                    { label: 'Ninguno (0px)', value: '0px' },
+                    { label: 'Pequeño (4px)', value: '4px' },
+                    { label: 'Normal (8px)', value: '8px' },
+                    { label: 'Grande (12px)', value: '12px' },
+                    { label: 'Extra Grande (16px)', value: '16px' },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
       ],
     },
     {
       slug: 'home-page',
       label: 'Página de Inicio',
       fields: [
+        {
+          name: 'sections',
+          type: 'group',
+          label: 'Configuración de Secciones',
+          fields: [
+            {
+              name: 'hero',
+              type: 'group',
+              label: 'Sección Hero',
+              fields: [
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+                {
+                  name: 'backgroundOverlay',
+                  type: 'select',
+                  label: 'Oscurecer Fondo',
+                  defaultValue: 'bg-black/40',
+                  options: [
+                    { label: 'Sin oscurecer', value: 'bg-transparent' },
+                    { label: '20%', value: 'bg-black/20' },
+                    { label: '40%', value: 'bg-black/40' },
+                    { label: '60%', value: 'bg-black/60' },
+                    { label: '80%', value: 'bg-black/80' },
+                  ],
+                },
+                {
+                  name: 'minHeight',
+                  type: 'select',
+                  label: 'Altura Mínima',
+                  defaultValue: 'min-h-[70vh]',
+                  options: [
+                    { label: '50vh', value: 'min-h-[50vh]' },
+                    { label: '60vh', value: 'min-h-[60vh]' },
+                    { label: '70vh', value: 'min-h-[70vh]' },
+                    { label: '80vh', value: 'min-h-[80vh]' },
+                    { label: '90vh', value: 'min-h-[90vh]' },
+                    { label: '100vh', value: 'min-h-screen' },
+                  ],
+                },
+                {
+                  name: 'contentAlignment',
+                  type: 'select',
+                  label: 'Alineación del Contenido',
+                  defaultValue: 'items-center',
+                  options: [
+                    { label: 'Superior', value: 'items-start' },
+                    { label: 'Centro', value: 'items-center' },
+                    { label: 'Inferior', value: 'items-end' },
+                  ],
+                },
+                {
+                  name: 'textAlign',
+                  type: 'select',
+                  label: 'Alineación del Texto',
+                  defaultValue: 'text-left',
+                  options: [
+                    { label: 'Izquierda', value: 'text-left' },
+                    { label: 'Centro', value: 'text-center' },
+                    { label: 'Derecha', value: 'text-right' },
+                  ],
+                },
+                {
+                  name: 'titleSize',
+                  type: 'select',
+                  label: 'Tamaño del Título',
+                  defaultValue: 'text-5xl',
+                  options: [
+                    { label: '3XL', value: 'text-3xl md:text-4xl' },
+                    { label: '4XL', value: 'text-4xl md:text-5xl' },
+                    { label: '5XL', value: 'text-5xl md:text-6xl' },
+                    { label: '6XL', value: 'text-6xl md:text-7xl' },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'description',
+              type: 'group',
+              label: 'Sección Descripción',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-white',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                    { label: 'Transparente', value: 'bg-transparent' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo (opcional)',
+                },
+                {
+                  name: 'paddingY',
+                  type: 'select',
+                  label: 'Padding Vertical',
+                  defaultValue: 'py-16',
+                  options: [
+                    { label: 'Pequeño', value: 'py-8' },
+                    { label: 'Medio', value: 'py-12' },
+                    { label: 'Normal', value: 'py-16' },
+                    { label: 'Grande', value: 'py-20' },
+                  ],
+                },
+                {
+                  name: 'textAlign',
+                  type: 'select',
+                  label: 'Alineación del Texto',
+                  defaultValue: 'text-center',
+                  options: [
+                    { label: 'Izquierda', value: 'text-left' },
+                    { label: 'Centro', value: 'text-center' },
+                    { label: 'Derecha', value: 'text-right' },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'cta',
+              type: 'group',
+              label: 'Sección CTA (Llamado a la Acción)',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-cream',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                    { label: 'Sage', value: 'bg-sage' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo (opcional)',
+                },
+                {
+                  name: 'paddingY',
+                  type: 'select',
+                  label: 'Padding Vertical',
+                  defaultValue: 'py-16',
+                  options: [
+                    { label: 'Pequeño', value: 'py-8' },
+                    { label: 'Medio', value: 'py-12' },
+                    { label: 'Normal', value: 'py-16' },
+                    { label: 'Grande', value: 'py-20' },
+                  ],
+                },
+                {
+                  name: 'textAlign',
+                  type: 'select',
+                  label: 'Alineación del Texto',
+                  defaultValue: 'text-center',
+                  options: [
+                    { label: 'Izquierda', value: 'text-left' },
+                    { label: 'Centro', value: 'text-center' },
+                    { label: 'Derecha', value: 'text-right' },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
         {
           name: 'heroTitle',
           type: 'text',
@@ -254,6 +641,85 @@ export default buildConfig({
       slug: 'about',
       label: 'Sobre Centro Selves',
       fields: [
+        {
+          name: 'sections',
+          type: 'group',
+          label: 'Configuración de Secciones',
+          fields: [
+            {
+              name: 'header',
+              type: 'group',
+              label: 'Encabezado',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-cream',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+                {
+                  name: 'paddingY',
+                  type: 'select',
+                  label: 'Padding Vertical',
+                  defaultValue: 'py-16',
+                  options: [
+                    { label: 'Pequeño', value: 'py-8' },
+                    { label: 'Medio', value: 'py-12' },
+                    { label: 'Normal', value: 'py-16' },
+                    { label: 'Grande', value: 'py-20' },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'content',
+              type: 'group',
+              label: 'Contenido Principal',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-white',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+                {
+                  name: 'paddingY',
+                  type: 'select',
+                  label: 'Padding Vertical',
+                  defaultValue: 'py-16',
+                  options: [
+                    { label: 'Pequeño', value: 'py-8' },
+                    { label: 'Medio', value: 'py-12' },
+                    { label: 'Normal', value: 'py-16' },
+                    { label: 'Grande', value: 'py-20' },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
         {
           name: 'title',
           type: 'text',
@@ -349,6 +815,61 @@ export default buildConfig({
       label: 'Página de Contacto',
       fields: [
         {
+          name: 'sections',
+          type: 'group',
+          label: 'Configuración de Secciones',
+          fields: [
+            {
+              name: 'header',
+              type: 'group',
+              label: 'Encabezado',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-cream',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+              ],
+            },
+            {
+              name: 'content',
+              type: 'group',
+              label: 'Contenido',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-white',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+              ],
+            },
+          ],
+        },
+        {
           name: 'title',
           type: 'text',
           defaultValue: '¿Cómo agendar mi primera sesión?',
@@ -366,6 +887,61 @@ export default buildConfig({
       slug: 'services-page',
       label: 'Página de Servicios',
       fields: [
+        {
+          name: 'sections',
+          type: 'group',
+          label: 'Configuración de Secciones',
+          fields: [
+            {
+              name: 'header',
+              type: 'group',
+              label: 'Encabezado',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-cream',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+              ],
+            },
+            {
+              name: 'services',
+              type: 'group',
+              label: 'Lista de Servicios',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-white',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+              ],
+            },
+          ],
+        },
         {
           name: 'title',
           type: 'text',
@@ -402,6 +978,61 @@ export default buildConfig({
       slug: 'faq-page',
       label: 'Página de Preguntas Frecuentes',
       fields: [
+        {
+          name: 'sections',
+          type: 'group',
+          label: 'Configuración de Secciones',
+          fields: [
+            {
+              name: 'header',
+              type: 'group',
+              label: 'Encabezado',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-cream',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+              ],
+            },
+            {
+              name: 'content',
+              type: 'group',
+              label: 'Contenido',
+              fields: [
+                {
+                  name: 'backgroundColor',
+                  type: 'select',
+                  label: 'Color de Fondo',
+                  defaultValue: 'bg-white',
+                  options: [
+                    { label: 'Blanco', value: 'bg-white' },
+                    { label: 'Cream', value: 'bg-cream' },
+                    { label: 'Background', value: 'bg-background' },
+                  ],
+                },
+                {
+                  name: 'backgroundImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Imagen de Fondo',
+                },
+              ],
+            },
+          ],
+        },
         {
           name: 'title',
           type: 'text',

@@ -15,28 +15,56 @@ export default async function Servicios() {
   ])
 
   const page = pageData || {}
+  const sections = page.sections || {}
+
+  // Header section configuration
+  const headerBgColor = sections.header?.backgroundColor || 'bg-cream'
+  const headerBgImage = sections.header?.backgroundImage?.url
+
+  // Services section configuration
+  const servicesBgColor = sections.services?.backgroundColor || 'bg-white'
+  const servicesBgImage = sections.services?.backgroundImage?.url
 
   return (
     <>
       <Navigation items={navItems} />
       <main className="flex-1">
-        <section className="bg-cream py-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
+        {/* Header Section with dynamic background */}
+        <section className={`relative py-16 ${headerBgImage ? '' : headerBgColor}`}>
+          {headerBgImage && (
+            <>
+              <div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: `url(${headerBgImage})` }}
+              />
+              <div className="absolute inset-0 bg-black/30" />
+            </>
+          )}
+          <div className={`${headerBgImage ? 'relative z-10' : ''} container mx-auto px-4 sm:px-6 lg:px-8`}>
+            <h1 className={`text-4xl md:text-5xl font-bold text-center mb-4 ${headerBgImage ? 'text-white' : 'text-foreground'}`}>
               {page.title || 'Atención Psicológica'}
             </h1>
-            <p className="text-lg text-warm-gray text-center max-w-2xl mx-auto">
+            <p className={`text-lg text-center max-w-2xl mx-auto ${headerBgImage ? 'text-white/90' : 'text-warm-gray'}`}>
               {page.subtitle || 'Psicoterapia individual, de pareja y familiar'}
             </p>
           </div>
         </section>
 
-        <section className="py-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+        {/* Services Section with dynamic background */}
+        <section className={`relative py-16 ${servicesBgImage ? '' : servicesBgColor}`}>
+          {servicesBgImage && (
+            <>
+              <div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10"
+                style={{ backgroundImage: `url(${servicesBgImage})` }}
+              />
+            </>
+          )}
+          <div className={`${servicesBgImage ? 'relative z-10' : ''} container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl`}>
             <ServiceCards services={services} />
 
             {page.infoItems && page.infoItems.length > 0 && (
-              <div className="mt-12 bg-cream rounded-lg p-8">
+              <div className="mt-12 bg-cream rounded-lg p-8 shadow-sm">
                 <h2 className="text-xl font-bold mb-4">Información importante</h2>
                 <ul className="space-y-3 text-warm-gray">
                   {page.infoItems.map((item: any, i: number) => (
@@ -54,7 +82,7 @@ export default async function Servicios() {
                 href={`https://wa.me/${settings.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-sage text-white px-8 py-3 rounded-md hover:bg-sage-dark transition-colors"
+                className="inline-block bg-sage text-white px-8 py-3 rounded-md hover:bg-sage-dark transition-colors shadow-sm"
               >
                 {page.ctaText || 'Consultar disponibilidad'}
               </a>

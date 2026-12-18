@@ -16,6 +16,7 @@ const defaultSettings = {
   phone: '+56 9 8884 1961',
   address: '',
   mapUrl: '',
+  whatsappMessage: 'Hola, me gustaría agendar una sesión',
 }
 
 export async function getNavItems() {

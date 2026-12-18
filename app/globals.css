@@ -1,20 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f5;
-  --foreground: #2d2d2d;
-  --sage: #7a8f6e;
-  --sage-light: #9aab8f;
-  --sage-dark: #5e7252;
-  --cream: #f5f1eb;
-  --cream-dark: #ede8e0;
-  --warm-gray: #6b635b;
-  --warm-gray-light: #9e958c;
+  /* Default theme colors - can be overridden by CMS */
+  --color-primary: #7a8f6e;
+  --color-primary-light: #9aab8f;
+  --color-primary-dark: #5e7252;
+  --color-background: #faf8f5;
+  --color-foreground: #2d2d2d;
+  --color-secondary: #f5f1eb;
+  --color-secondary-dark: #ede8e0;
+  --color-accent: #6b635b;
+  --color-accent-light: #9e958c;
+
+  /* Legacy names for backwards compatibility */
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+  --sage: var(--color-primary);
+  --sage-light: var(--color-primary-light);
+  --sage-dark: var(--color-primary-dark);
+  --cream: var(--color-secondary);
+  --cream-dark: var(--color-secondary-dark);
+  --warm-gray: var(--color-accent);
+  --warm-gray-light: var(--color-accent-light);
+
+  /* Typography defaults */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Libre Baskerville', Georgia, serif;
+  --font-size-base: 16px;
+  --line-height: 1.6;
+
+  /* Spacing defaults */
+  --spacing-unit: 16px;
+  --border-radius: 8px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
   --color-sage: var(--sage);
   --color-sage-light: var(--sage-light);
   --color-sage-dark: var(--sage-dark);
@@ -22,15 +44,20 @@
   --color-cream-dark: var(--cream-dark);
   --color-warm-gray: var(--warm-gray);
   --color-warm-gray-light: var(--warm-gray-light);
-  --font-body: var(--font-body), system-ui, sans-serif;
-  --font-heading: var(--font-heading), Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
 }
 
-h1, h2, h3 {
-  font-family: var(--font-heading), Georgia, serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+button, a {
+  border-radius: var(--border-radius);
 }
