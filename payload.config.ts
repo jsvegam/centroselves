@@ -231,7 +231,7 @@ export default buildConfig({
                   admin: {
                     description: 'Color principal usado en botones, acentos y elementos interactivos',
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
@@ -242,7 +242,7 @@ export default buildConfig({
                   defaultValue: '#9aab8f',
                   admin: {
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
@@ -253,7 +253,7 @@ export default buildConfig({
                   defaultValue: '#5e7252',
                   admin: {
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
@@ -264,7 +264,7 @@ export default buildConfig({
                   defaultValue: '#faf8f5',
                   admin: {
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
@@ -275,7 +275,7 @@ export default buildConfig({
                   defaultValue: '#2d2d2d',
                   admin: {
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
@@ -286,7 +286,7 @@ export default buildConfig({
                   defaultValue: '#f5f1eb',
                   admin: {
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
@@ -297,7 +297,7 @@ export default buildConfig({
                   defaultValue: '#ede8e0',
                   admin: {
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
@@ -308,7 +308,7 @@ export default buildConfig({
                   defaultValue: '#6b635b',
                   admin: {
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
@@ -319,7 +319,7 @@ export default buildConfig({
                   defaultValue: '#9e958c',
                   admin: {
                     components: {
-                      Field: './plugins/color-picker/ColorPickerField#ColorPickerField',
+                      Field: '@/components/admin/ColorPicker#ColorPicker',
                     },
                   },
                 },
