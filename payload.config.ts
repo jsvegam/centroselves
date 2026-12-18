@@ -221,6 +221,7 @@ export default buildConfig({
           type: 'tabs',
           tabs: [
             {
+              name: 'colors',
               label: 'Colores',
               fields: [
                 {
@@ -332,6 +333,7 @@ export default buildConfig({
               ],
             },
             {
+              name: 'typography',
               label: 'Tipografía',
               fields: [
                 {
@@ -401,6 +403,7 @@ export default buildConfig({
               ],
             },
             {
+              name: 'spacing',
               label: 'Espaciado',
               fields: [
                 {
