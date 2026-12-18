@@ -36,7 +36,7 @@ export default async function SobreNosotros() {
             {data.aboutText && (
               <div className="mb-12">
                 {data.aboutText.split('\n\n').map((paragraph: string, i: number) => (
-                  <p key={i} className="text-warm-gray leading-relaxed mb-4 text-lg text-justify">
+                  <p key={i} className="text-warm-gray leading-relaxed mb-4 text-lg text-justify hyphens-auto" style={{ textAlignLast: 'left' }}>
                     {paragraph}
                   </p>
                 ))}
@@ -47,7 +47,7 @@ export default async function SobreNosotros() {
             {data.approachText && (
               <div className="mb-12">
                 <h2 className="text-2xl font-bold mb-4">{data.approachTitle || 'Áreas de acompañamiento'}</h2>
-                <p className="text-warm-gray leading-relaxed mb-6 text-justify">{data.approachText}</p>
+                <p className="text-warm-gray leading-relaxed mb-6 text-justify hyphens-auto" style={{ textAlignLast: 'left' }}>{data.approachText}</p>
                 {data.audiences && data.audiences.length > 0 && (
                   <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
                     {data.audiences.map((item: any, i: number) => (
@@ -91,7 +91,7 @@ export default async function SobreNosotros() {
                   {data.credentials && data.credentials.length > 0 && (
                     <ul className="space-y-3 text-warm-gray">
                       {data.credentials.map((cred: any, i: number) => (
-                        <li key={i} className="flex items-start gap-2 text-justify">
+                        <li key={i} className="flex items-start gap-2 text-justify hyphens-auto" style={{ textAlignLast: 'left' }}>
                           <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage flex-shrink-0"></span>
                           <span>{cred.text}</span>
                         </li>
@@ -110,7 +110,7 @@ export default async function SobreNosotros() {
                   {data.principles.map((p: any, i: number) => (
                     <div key={i} className="p-5 bg-cream rounded-lg">
                       <h3 className="font-semibold mb-1 text-foreground">{p.title}</h3>
-                      <p className="text-sm text-warm-gray text-justify">{p.description}</p>
+                      <p className="text-sm text-warm-gray text-justify hyphens-auto" style={{ textAlignLast: 'left' }}>{p.description}</p>
                     </div>
                   ))}
                 </div>
