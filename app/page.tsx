@@ -21,7 +21,7 @@ export default async function Home() {
       <Navigation items={navItems} />
       <main className="flex-1">
         {/* Hero Section with office background */}
-        <section className="relative min-h-[70vh] flex items-center justify-center">
+        <section className="relative min-h-[70vh] flex items-center">
           <Image
             src="/images/consulta.png"
             alt="Espacio de atención Centro Selves"
@@ -30,24 +30,26 @@ export default async function Home() {
             priority
           />
           <div className="absolute inset-0 bg-black/40" />
-          <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="flex flex-col items-center">
-              <div className="mb-8 relative w-48 h-48 md:w-56 md:h-56">
+          <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-6 md:gap-8">
+              <div className="relative w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 flex-shrink-0">
                 <div className="absolute inset-0 bg-white rounded-full" />
                 <Image
                   src="/images/logo.png"
                   alt="Centro Selves Logo"
                   fill
-                  className="object-contain p-6 rounded-full"
+                  className="object-contain p-5 md:p-6 rounded-full"
                   priority
                 />
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 tracking-wider">
-                CENTRO SELVES
-              </h1>
-              <p className="text-xl md:text-2xl text-white/90 mb-8">
-                Centro de psicoterapia
-              </p>
+              <div className="flex flex-col">
+                <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-2 tracking-wider">
+                  CENTRO SELVES
+                </h1>
+                <p className="text-lg md:text-xl lg:text-2xl text-white/90">
+                  Centro de psicoterapia
+                </p>
+              </div>
             </div>
           </div>
         </section>
