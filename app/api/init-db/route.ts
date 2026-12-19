@@ -9,7 +9,7 @@ export async function GET() {
   try {
     const results = []
 
-    // Insert theme-settings
+    // Insert theme-settings with only basic color fields
     try {
       await pool.query(`
         INSERT INTO theme_settings (
@@ -25,9 +25,6 @@ export async function GET() {
           color_accent_light,
           font_body,
           font_heading,
-          font_size_base,
-          line_height,
-          spacing_unit,
           updated_at,
           created_at
         ) VALUES (
@@ -43,9 +40,6 @@ export async function GET() {
           '#a8cfb0',
           'Inter',
           'Libre Baskerville',
-          '16px',
-          '1.5',
-          '16px',
           NOW(),
           NOW()
         )
