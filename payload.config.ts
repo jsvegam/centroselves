@@ -223,10 +223,7 @@ export default buildConfig({
           label: '🎨 Color Principal',
           defaultValue: '#7a8f6e',
           admin: {
-            description: 'Color principal del sitio (sage)',
-            components: {
-              Field: './components/admin/ColorPicker#ColorPicker',
-            },
+            description: 'Color principal del sitio (sage). Ejemplo: #7a8f6e',
           },
         },
         {
@@ -235,9 +232,7 @@ export default buildConfig({
           label: 'Color Principal Claro',
           defaultValue: '#9aab8f',
           admin: {
-            components: {
-              Field: './components/admin/ColorPicker#ColorPicker',
-            },
+            description: 'Ejemplo: #9aab8f',
           },
         },
         {
@@ -246,9 +241,7 @@ export default buildConfig({
           label: 'Color Principal Oscuro',
           defaultValue: '#5e7252',
           admin: {
-            components: {
-              Field: './components/admin/ColorPicker#ColorPicker',
-            },
+            description: 'Ejemplo: #5e7252',
           },
         },
         {
@@ -257,9 +250,7 @@ export default buildConfig({
           label: 'Color de Fondo',
           defaultValue: '#faf8f5',
           admin: {
-            components: {
-              Field: './components/admin/ColorPicker#ColorPicker',
-            },
+            description: 'Ejemplo: #faf8f5',
           },
         },
         {
@@ -268,9 +259,7 @@ export default buildConfig({
           label: 'Color de Texto',
           defaultValue: '#2d2d2d',
           admin: {
-            components: {
-              Field: './components/admin/ColorPicker#ColorPicker',
-            },
+            description: 'Ejemplo: #2d2d2d',
           },
         },
         {
@@ -279,9 +268,7 @@ export default buildConfig({
           label: 'Color Secundario',
           defaultValue: '#f5f1eb',
           admin: {
-            components: {
-              Field: './components/admin/ColorPicker#ColorPicker',
-            },
+            description: 'Ejemplo: #f5f1eb',
           },
         },
         {
@@ -290,9 +277,7 @@ export default buildConfig({
           label: 'Color de Acento',
           defaultValue: '#6b635b',
           admin: {
-            components: {
-              Field: './components/admin/ColorPicker#ColorPicker',
-            },
+            description: 'Ejemplo: #6b635b',
           },
         },
       ],
