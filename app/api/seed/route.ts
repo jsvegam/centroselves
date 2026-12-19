@@ -117,11 +117,6 @@ export async function GET() {
       data: {
         title: 'Atención Psicológica',
         subtitle: 'Psicoterapia individual, de pareja y familiar',
-        infoItems: [
-          { text: 'Se emite boleta para reembolso con seguros complementarios' },
-          { text: 'Modalidad presencial y online disponibles' },
-          { text: 'Pago mediante transferencia electrónica' },
-        ],
         ctaText: 'Consultar disponibilidad',
       },
     })

@@ -96,6 +96,7 @@ async function seed() {
     data: {
       title: '¿Cómo agendar mi primera sesión?',
       subtitle: 'Contáctame directamente por WhatsApp o Instagram',
+      location: '📍 Metro Los Leones, Providencia',
     },
   })
   console.log('Contact page saved')
@@ -106,11 +107,6 @@ async function seed() {
     data: {
       title: 'Atención Psicológica',
       subtitle: 'Psicoterapia individual, de pareja y familiar',
-      infoItems: [
-        { text: 'Se emite boleta para reembolso con seguros complementarios' },
-        { text: 'Modalidad presencial y online disponibles' },
-        { text: 'Pago mediante transferencia electrónica' },
-      ],
       ctaText: 'Consultar disponibilidad',
     },
   })

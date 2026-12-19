@@ -13,15 +13,6 @@ export default async function Contacto() {
   ])
 
   const page = pageData || {}
-  const sections = page.sections || {}
-
-  // Header section configuration
-  const headerBg = sections.header?.backgroundColor || 'bg-cream'
-  const headerBgImage = sections.header?.backgroundImage
-
-  // Content section configuration
-  const contentBg = sections.content?.backgroundColor || 'bg-white'
-  const contentBgImage = sections.content?.backgroundImage
 
   // WhatsApp message configuration
   const whatsappMessage = settings.whatsappMessage || 'Hola, me gustaría agendar una sesión'
@@ -31,28 +22,15 @@ export default async function Contacto() {
       <Navigation items={navItems} />
       <main className="flex-1">
         {/* Header Section */}
-        <section
-          className={`${headerBg} py-16 relative`}
-          style={headerBgImage?.url ? {
-            backgroundImage: `url(${headerBgImage.url})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          } : {}}
-        >
-          {headerBgImage?.url && (
-            <div className="absolute inset-0 bg-black/40" />
-          )}
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <h1
-              className="text-4xl md:text-5xl font-bold text-center mb-4"
-              style={headerBgImage?.url ? { color: '#ffffff' } : {}}
-            >
+        <section className="bg-cream py-16">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
               {page.title || '¿Cómo agendar mi primera sesión?'}
             </h1>
             {page.subtitle && (
               <p
                 className="text-xl text-center mt-4"
-                style={headerBgImage?.url ? { color: '#ffffff' } : { color: 'var(--color-accent-hex)' }}
+                style={{ color: 'var(--color-accent-hex)' }}
               >
                 {page.subtitle}
               </p>
@@ -61,17 +39,7 @@ export default async function Contacto() {
         </section>
 
         {/* Contact Content Section */}
-        <section
-          className={`${contentBg} py-16 relative`}
-          style={contentBgImage?.url ? {
-            backgroundImage: `url(${contentBgImage.url})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          } : {}}
-        >
-          {contentBgImage?.url && (
-            <div className="absolute inset-0 bg-white/90" />
-          )}
+        <section className="bg-white py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl relative z-10">
             <div className="grid md:grid-cols-2 gap-12">
               {/* Contact Information */}
@@ -204,20 +172,16 @@ export default async function Contacto() {
                     >
                       Ubicación
                     </h2>
-                    <div className="mb-4 flex items-start gap-2">
-                      <span className="text-2xl">📍</span>
-                      <div>
+                    {page.location && (
+                      <div className="mb-4">
                         <p
-                          className="font-medium"
+                          className="font-medium text-lg"
                           style={{ color: "var(--color-foreground-hex)" }}
                         >
-                          Metro Los Leones
-                        </p>
-                        <p style={{ color: "var(--color-accent-hex)" }}>
-                          Providencia
+                          {page.location}
                         </p>
                       </div>
-                    </div>
+                    )}
                     <div
                       className="w-full h-64 rounded-lg overflow-hidden"
                       style={{
