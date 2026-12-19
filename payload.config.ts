@@ -214,254 +214,50 @@ export default buildConfig({
       slug: 'theme-settings',
       label: 'Configuración Visual del Sitio',
       admin: {
-        description: 'Controls centralized visual theme including colors, typography, spacing, and global styles',
+        description: 'Define la paleta de colores global del sitio',
       },
       fields: [
         {
-          type: 'tabs',
-          tabs: [
-            {
-              name: 'colors',
-              label: 'Colores',
-              fields: [
-                {
-                  name: 'testField',
-                  type: 'text',
-                  label: '🧪 Campo de Prueba',
-                  defaultValue: 'Si ves esto, los campos funcionan',
-                  admin: {
-                    description: 'Campo de prueba para verificar que los tabs funcionan',
-                  },
-                },
-                {
-                  name: 'colorPrimary',
-                  type: 'text',
-                  label: 'Color Principal (sage)',
-                  defaultValue: '#7a8f6e',
-                  admin: {
-                    description: 'Color principal usado en botones, acentos y elementos interactivos',
-                  },
-                },
-                {
-                  name: 'colorPrimaryLight',
-                  type: 'text',
-                  label: 'Color Principal Claro',
-                  defaultValue: '#9aab8f',
-                  admin: {
-                    components: {
-                      Field: './components/admin/ColorPicker#ColorPicker',
-                    },
-                  },
-                },
-                {
-                  name: 'colorPrimaryDark',
-                  type: 'text',
-                  label: 'Color Principal Oscuro',
-                  defaultValue: '#5e7252',
-                  admin: {
-                    components: {
-                      Field: './components/admin/ColorPicker#ColorPicker',
-                    },
-                  },
-                },
-                {
-                  name: 'colorBackground',
-                  type: 'text',
-                  label: 'Color de Fondo Principal',
-                  defaultValue: '#faf8f5',
-                  admin: {
-                    components: {
-                      Field: './components/admin/ColorPicker#ColorPicker',
-                    },
-                  },
-                },
-                {
-                  name: 'colorForeground',
-                  type: 'text',
-                  label: 'Color de Texto Principal',
-                  defaultValue: '#2d2d2d',
-                  admin: {
-                    components: {
-                      Field: './components/admin/ColorPicker#ColorPicker',
-                    },
-                  },
-                },
-                {
-                  name: 'colorSecondary',
-                  type: 'text',
-                  label: 'Color Secundario (cream)',
-                  defaultValue: '#f5f1eb',
-                  admin: {
-                    components: {
-                      Field: './components/admin/ColorPicker#ColorPicker',
-                    },
-                  },
-                },
-                {
-                  name: 'colorSecondaryDark',
-                  type: 'text',
-                  label: 'Color Secundario Oscuro',
-                  defaultValue: '#ede8e0',
-                  admin: {
-                    components: {
-                      Field: './components/admin/ColorPicker#ColorPicker',
-                    },
-                  },
-                },
-                {
-                  name: 'colorAccent',
-                  type: 'text',
-                  label: 'Color de Acento (warm-gray)',
-                  defaultValue: '#6b635b',
-                  admin: {
-                    components: {
-                      Field: './components/admin/ColorPicker#ColorPicker',
-                    },
-                  },
-                },
-                {
-                  name: 'colorAccentLight',
-                  type: 'text',
-                  label: 'Color de Acento Claro',
-                  defaultValue: '#9e958c',
-                  admin: {
-                    components: {
-                      Field: './components/admin/ColorPicker#ColorPicker',
-                    },
-                  },
-                },
-              ],
-            },
-            {
-              name: 'typography',
-              label: 'Tipografía',
-              fields: [
-                {
-                  name: 'fontBody',
-                  type: 'text',
-                  label: 'Fuente del Cuerpo',
-                  defaultValue: 'Inter',
-                  admin: {
-                    description: 'Nombre de Google Font o stack de fuentes. Ej: Inter, Roboto, system-ui',
-                  },
-                },
-                {
-                  name: 'fontBodyWeight',
-                  type: 'select',
-                  label: 'Peso Fuente Cuerpo',
-                  defaultValue: '400',
-                  options: [
-                    { label: '300 - Light', value: '300' },
-                    { label: '400 - Regular', value: '400' },
-                    { label: '500 - Medium', value: '500' },
-                    { label: '600 - Semibold', value: '600' },
-                  ],
-                },
-                {
-                  name: 'fontHeading',
-                  type: 'text',
-                  label: 'Fuente de Títulos',
-                  defaultValue: 'Libre Baskerville',
-                  admin: {
-                    description: 'Nombre de Google Font o stack de fuentes',
-                  },
-                },
-                {
-                  name: 'fontHeadingWeight',
-                  type: 'select',
-                  label: 'Peso Fuente Títulos',
-                  defaultValue: '700',
-                  options: [
-                    { label: '400 - Regular', value: '400' },
-                    { label: '500 - Medium', value: '500' },
-                    { label: '600 - Semibold', value: '600' },
-                    { label: '700 - Bold', value: '700' },
-                  ],
-                },
-                {
-                  name: 'fontSizeBase',
-                  type: 'select',
-                  label: 'Tamaño Base del Texto',
-                  defaultValue: '16px',
-                  options: [
-                    { label: '14px - Pequeño', value: '14px' },
-                    { label: '16px - Normal', value: '16px' },
-                    { label: '18px - Grande', value: '18px' },
-                  ],
-                },
-                {
-                  name: 'lineHeight',
-                  type: 'select',
-                  label: 'Altura de Línea',
-                  defaultValue: '1.6',
-                  options: [
-                    { label: '1.4 - Compacto', value: '1.4' },
-                    { label: '1.6 - Normal', value: '1.6' },
-                    { label: '1.8 - Espacioso', value: '1.8' },
-                  ],
-                },
-              ],
-            },
-            {
-              name: 'spacing',
-              label: 'Espaciado',
-              fields: [
-                {
-                  name: 'spacingUnit',
-                  type: 'select',
-                  label: 'Unidad Base de Espaciado',
-                  defaultValue: '16px',
-                  options: [
-                    { label: '8px', value: '8px' },
-                    { label: '16px', value: '16px' },
-                    { label: '20px', value: '20px' },
-                  ],
-                  admin: {
-                    description: 'Define la escala base para márgenes y padding',
-                  },
-                },
-                {
-                  name: 'sectionPaddingY',
-                  type: 'select',
-                  label: 'Padding Vertical de Secciones',
-                  defaultValue: 'py-16',
-                  options: [
-                    { label: 'Pequeño (py-8)', value: 'py-8' },
-                    { label: 'Medio (py-12)', value: 'py-12' },
-                    { label: 'Normal (py-16)', value: 'py-16' },
-                    { label: 'Grande (py-20)', value: 'py-20' },
-                    { label: 'Extra Grande (py-24)', value: 'py-24' },
-                  ],
-                },
-                {
-                  name: 'containerMaxWidth',
-                  type: 'select',
-                  label: 'Ancho Máximo del Contenedor',
-                  defaultValue: 'max-w-7xl',
-                  options: [
-                    { label: 'Pequeño (max-w-4xl)', value: 'max-w-4xl' },
-                    { label: 'Medio (max-w-5xl)', value: 'max-w-5xl' },
-                    { label: 'Normal (max-w-6xl)', value: 'max-w-6xl' },
-                    { label: 'Grande (max-w-7xl)', value: 'max-w-7xl' },
-                    { label: 'Completo (max-w-full)', value: 'max-w-full' },
-                  ],
-                },
-                {
-                  name: 'borderRadius',
-                  type: 'select',
-                  label: 'Radio de Bordes',
-                  defaultValue: '8px',
-                  options: [
-                    { label: 'Ninguno (0px)', value: '0px' },
-                    { label: 'Pequeño (4px)', value: '4px' },
-                    { label: 'Normal (8px)', value: '8px' },
-                    { label: 'Grande (12px)', value: '12px' },
-                    { label: 'Extra Grande (16px)', value: '16px' },
-                  ],
-                },
-              ],
-            },
-          ],
+          name: 'colorPrimary',
+          type: 'text',
+          label: '🎨 Color Principal',
+          defaultValue: '#7a8f6e',
+        },
+        {
+          name: 'colorPrimaryLight',
+          type: 'text',
+          label: 'Color Principal Claro',
+          defaultValue: '#9aab8f',
+        },
+        {
+          name: 'colorPrimaryDark',
+          type: 'text',
+          label: 'Color Principal Oscuro',
+          defaultValue: '#5e7252',
+        },
+        {
+          name: 'colorBackground',
+          type: 'text',
+          label: 'Color de Fondo',
+          defaultValue: '#faf8f5',
+        },
+        {
+          name: 'colorForeground',
+          type: 'text',
+          label: 'Color de Texto',
+          defaultValue: '#2d2d2d',
+        },
+        {
+          name: 'colorSecondary',
+          type: 'text',
+          label: 'Color Secundario',
+          defaultValue: '#f5f1eb',
+        },
+        {
+          name: 'colorAccent',
+          type: 'text',
+          label: 'Color de Acento',
+          defaultValue: '#6b635b',
         },
       ],
     },
