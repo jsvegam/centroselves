@@ -14,25 +14,24 @@ export async function GET() {
       await pool.query(`
         INSERT INTO theme_settings (
           id,
-          colors_test_field,
-          colors_color_primary,
-          colors_color_primary_light,
-          colors_color_primary_dark,
-          colors_color_background,
-          colors_color_foreground,
-          colors_color_secondary,
-          colors_color_secondary_dark,
-          colors_color_accent,
-          typography_font_body,
-          typography_font_heading,
-          typography_font_size_base,
-          typography_line_height,
-          spacing_spacing_unit,
+          color_primary,
+          color_primary_light,
+          color_primary_dark,
+          color_background,
+          color_foreground,
+          color_secondary,
+          color_secondary_dark,
+          color_accent,
+          color_accent_light,
+          font_body,
+          font_heading,
+          font_size_base,
+          line_height,
+          spacing_unit,
           updated_at,
           created_at
         ) VALUES (
           1,
-          'Si ves esto, los campos funcionan',
           '#7a8f6e',
           '#9aab8f',
           '#5e7252',
@@ -41,6 +40,7 @@ export async function GET() {
           '#f5f1eb',
           '#ede8e0',
           '#6b635b',
+          '#a8cfb0',
           'Inter',
           'Libre Baskerville',
           '16px',
@@ -50,7 +50,7 @@ export async function GET() {
           NOW()
         )
         ON CONFLICT (id) DO UPDATE SET
-          colors_test_field = EXCLUDED.colors_test_field,
+          color_primary = EXCLUDED.color_primary,
           updated_at = NOW()
       `)
       results.push({ table: 'theme_settings', status: 'success' })
