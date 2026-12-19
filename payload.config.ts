@@ -222,42 +222,78 @@ export default buildConfig({
           type: 'text',
           label: '🎨 Color Principal',
           defaultValue: '#7a8f6e',
+          admin: {
+            description: 'Color principal del sitio (sage)',
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
+          },
         },
         {
           name: 'colorPrimaryLight',
           type: 'text',
           label: 'Color Principal Claro',
           defaultValue: '#9aab8f',
+          admin: {
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
+          },
         },
         {
           name: 'colorPrimaryDark',
           type: 'text',
           label: 'Color Principal Oscuro',
           defaultValue: '#5e7252',
+          admin: {
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
+          },
         },
         {
           name: 'colorBackground',
           type: 'text',
           label: 'Color de Fondo',
           defaultValue: '#faf8f5',
+          admin: {
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
+          },
         },
         {
           name: 'colorForeground',
           type: 'text',
           label: 'Color de Texto',
           defaultValue: '#2d2d2d',
+          admin: {
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
+          },
         },
         {
           name: 'colorSecondary',
           type: 'text',
           label: 'Color Secundario',
           defaultValue: '#f5f1eb',
+          admin: {
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
+          },
         },
         {
           name: 'colorAccent',
           type: 'text',
           label: 'Color de Acento',
           defaultValue: '#6b635b',
+          admin: {
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
+          },
         },
       ],
     },
