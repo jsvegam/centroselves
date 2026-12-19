@@ -26,8 +26,8 @@ export async function GET() {
     // 2. about
     try {
       await pool.query(`
-        INSERT INTO about (id, page_title, updated_at, created_at)
-        VALUES (1, 'Sobre Centro Selves', NOW(), NOW())
+        INSERT INTO about (id, title, subtitle, updated_at, created_at)
+        VALUES (1, 'Sobre Centro Selves', 'Psicóloga Clínica', NOW(), NOW())
         ON CONFLICT (id) DO NOTHING
       `)
       results.push({ table: 'about', status: 'ok' })
@@ -38,8 +38,8 @@ export async function GET() {
     // 3. contact_page
     try {
       await pool.query(`
-        INSERT INTO contact_page (id, page_title, location, updated_at, created_at)
-        VALUES (1, 'Contacto', '📍 Metro Los Leones, Providencia', NOW(), NOW())
+        INSERT INTO contact_page (id, title, subtitle, updated_at, created_at)
+        VALUES (1, '¿Cómo agendar mi primera sesión?', 'Contáctame por WhatsApp o correo', NOW(), NOW())
         ON CONFLICT (id) DO NOTHING
       `)
       results.push({ table: 'contact_page', status: 'ok' })
@@ -50,8 +50,8 @@ export async function GET() {
     // 4. services_page
     try {
       await pool.query(`
-        INSERT INTO services_page (id, page_title, updated_at, created_at)
-        VALUES (1, 'Atención Psicológica', NOW(), NOW())
+        INSERT INTO services_page (id, title, subtitle, cta_text, updated_at, created_at)
+        VALUES (1, 'Atención Psicológica', 'Psicoterapia Individual, de Pareja y Familiar', 'Agenda tu sesión', NOW(), NOW())
         ON CONFLICT (id) DO NOTHING
       `)
       results.push({ table: 'services_page', status: 'ok' })
