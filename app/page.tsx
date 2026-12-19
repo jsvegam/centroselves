@@ -6,14 +6,12 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import { getNavItems, getSettings, getGlobal } from '@/lib/data'
-import { generateThemeStyles } from '@/lib/theme'
 
 export default async function Home() {
-  const [navItems, settings, homePage, themeSettings] = await Promise.all([
+  const [navItems, settings, homePage] = await Promise.all([
     getNavItems(),
     getSettings(),
     getGlobal('home-page'),
-    getGlobal('theme-settings'),
   ])
 
   const hero = homePage || {}
@@ -37,11 +35,8 @@ export default async function Home() {
   const ctaPaddingY = ctaSection.paddingY || 'py-16'
   const ctaTextAlign = ctaSection.textAlign || 'text-center'
 
-  // Generate theme styles from CMS
-  const themeStyles = generateThemeStyles(themeSettings)
-
   return (
-    <div style={themeStyles}>
+    <div>
       <Navigation items={navItems} />
       <main className="flex-1">
         {/* Hero Section with dynamic configuration */}
