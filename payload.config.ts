@@ -223,7 +223,10 @@ export default buildConfig({
           label: '🎨 Color Principal',
           defaultValue: '#7a8f6e',
           admin: {
-            description: 'Color principal del sitio (sage). Ejemplo: #7a8f6e',
+            description: 'Color principal del sitio (sage)',
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
           },
         },
         {
@@ -233,6 +236,9 @@ export default buildConfig({
           defaultValue: '#9aab8f',
           admin: {
             description: 'Ejemplo: #9aab8f',
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
           },
         },
         {
@@ -242,6 +248,9 @@ export default buildConfig({
           defaultValue: '#5e7252',
           admin: {
             description: 'Ejemplo: #5e7252',
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
           },
         },
         {
@@ -251,6 +260,9 @@ export default buildConfig({
           defaultValue: '#faf8f5',
           admin: {
             description: 'Ejemplo: #faf8f5',
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
           },
         },
         {
@@ -260,6 +272,9 @@ export default buildConfig({
           defaultValue: '#2d2d2d',
           admin: {
             description: 'Ejemplo: #2d2d2d',
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
           },
         },
         {
@@ -269,6 +284,9 @@ export default buildConfig({
           defaultValue: '#f5f1eb',
           admin: {
             description: 'Ejemplo: #f5f1eb',
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
           },
         },
         {
@@ -278,7 +296,91 @@ export default buildConfig({
           defaultValue: '#6b635b',
           admin: {
             description: 'Ejemplo: #6b635b',
+            components: {
+              Field: './components/admin/ColorPicker#ColorPicker',
+            },
           },
+        },
+        {
+          name: 'fontBody',
+          type: 'text',
+          label: '📝 Fuente del Cuerpo',
+          defaultValue: 'Inter',
+          admin: {
+            description: 'Fuente para el texto del cuerpo. Ej: Inter, Arial, Helvetica',
+          },
+        },
+        {
+          name: 'fontHeading',
+          type: 'text',
+          label: '📝 Fuente de Títulos',
+          defaultValue: 'Libre Baskerville',
+          admin: {
+            description: 'Fuente para títulos y headings. Ej: Libre Baskerville, Georgia, serif',
+          },
+        },
+        {
+          name: 'fontSizeBase',
+          type: 'select',
+          label: 'Tamaño de Fuente Base',
+          defaultValue: '16px',
+          options: [
+            { label: '14px (Pequeño)', value: '14px' },
+            { label: '16px (Normal)', value: '16px' },
+            { label: '18px (Grande)', value: '18px' },
+            { label: '20px (Muy Grande)', value: '20px' },
+          ],
+        },
+        {
+          name: 'lineHeight',
+          type: 'select',
+          label: 'Altura de Línea',
+          defaultValue: '1.6',
+          options: [
+            { label: '1.4 (Compacto)', value: '1.4' },
+            { label: '1.6 (Normal)', value: '1.6' },
+            { label: '1.8 (Relajado)', value: '1.8' },
+            { label: '2.0 (Amplio)', value: '2.0' },
+          ],
+        },
+        {
+          name: 'spacingUnit',
+          type: 'select',
+          label: '📏 Unidad de Espaciado',
+          defaultValue: '16px',
+          options: [
+            { label: '8px (Compacto)', value: '8px' },
+            { label: '12px (Pequeño)', value: '12px' },
+            { label: '16px (Normal)', value: '16px' },
+            { label: '20px (Grande)', value: '20px' },
+            { label: '24px (Muy Grande)', value: '24px' },
+          ],
+        },
+        {
+          name: 'containerMaxWidth',
+          type: 'select',
+          label: 'Ancho Máximo del Contenedor',
+          defaultValue: '1200px',
+          options: [
+            { label: '960px (Estrecho)', value: '960px' },
+            { label: '1200px (Normal)', value: '1200px' },
+            { label: '1400px (Ancho)', value: '1400px' },
+            { label: '1600px (Muy Ancho)', value: '1600px' },
+          ],
+        },
+        {
+          name: 'borderRadius',
+          type: 'select',
+          label: '📐 Radio de Bordes',
+          defaultValue: '8px',
+          options: [
+            { label: '0px (Sin bordes redondeados)', value: '0px' },
+            { label: '4px (Pequeño)', value: '4px' },
+            { label: '8px (Normal)', value: '8px' },
+            { label: '12px (Grande)', value: '12px' },
+            { label: '16px (Muy Grande)', value: '16px' },
+            { label: '24px (Extra Grande)', value: '24px' },
+          ],
         },
       ],
     },
